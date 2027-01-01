@@ -45,6 +45,7 @@ Int[] choices
 
 ; State.
 Bool[] found
+Bool[] unticked
 Bool[] completed
 Int recognisedCount
 Int missingReported
@@ -61,6 +62,7 @@ Event OnInit()
 		choices = new Int[5]
 		completed = new Bool[5]
 		found = new Bool[16]
+		unticked = new Bool[16]
 		placeNames = new String[16]
 	EndIf
 	scanPending = True
@@ -78,6 +80,7 @@ EndFunction
 Function OnStoneFound(Int aiStone)
 	If found && !found[aiStone]
 		found[aiStone] = True
+		unticked[aiStone] = False
 		RegisterForSingleUpdate(1.0)
 	EndIf
 EndFunction
@@ -160,7 +163,8 @@ ObjectReference Function ChestOf(Int aiStone)
 EndFunction
 
 ; Finds the way stones opened before this mod was installed: their chest no longer holds its note. The player keeps the
-; notes, in principle: more chests without a note than notes carried, and a chest must also be unlocked to count.
+; notes, in principle: more chests without a note than notes carried, and a chest must also be unlocked to count. A way
+; stone unticked in the MCM stays so until its chest is opened again.
 Function ScanStones()
 	Bool[] emptied = new Bool[16]
 	Bool[] unlocked = new Bool[16]
@@ -171,6 +175,7 @@ Function ScanStones()
 		ObjectReference chest = ChestOf(i)
 		If chest
 			count += 1
+			FollowChest(i, chest)
 			If chest.GetItemCount(WayStoneNote) == 0
 				emptied[i] = True
 				emptiedCount += 1
@@ -184,11 +189,28 @@ Function ScanStones()
 	Bool notesMatch = emptiedCount <= Game.GetPlayer().GetItemCount(WayStoneNote)
 	i = 0
 	While i < Chests.Length
-		If emptied[i] && (notesMatch || unlocked[i])
+		If emptied[i] && !unticked[i] && (notesMatch || unlocked[i])
 			found[i] = True
 		EndIf
 		i += 1
 	EndWhile
+EndFunction
+
+; The game fills the forced aliases when their quest starts: one started while its chest was missing would never follow
+; it, nor show a marker. Alias 0 of this quest is the player; those of a region quest are in the order of its objectives.
+Function FollowChest(Int aiStone, ObjectReference akChest)
+	FillAlias(Self, aiStone + 1, akChest)
+	Quest regionQuest = RegionQuests[StoneRegions[aiStone]]
+	If regionQuest.IsRunning()
+		FillAlias(regionQuest, Objectives[aiStone] / 10 - 1, akChest)
+	EndIf
+EndFunction
+
+Function FillAlias(Quest akQuest, Int aiAlias, ObjectReference akChest)
+	ReferenceAlias chestAlias = akQuest.GetAlias(aiAlias) As ReferenceAlias
+	If chestAlias
+		chestAlias.ForceRefIfEmpty(akChest)
+	EndIf
 EndFunction
 
 Function ReadNames()
@@ -390,6 +412,7 @@ EndFunction
 
 Function MarkFound(Int aiStone, Bool abFound)
 	found[aiStone] = abFound
+	unticked[aiStone] = !abFound
 	ApplySoon()
 EndFunction
 
