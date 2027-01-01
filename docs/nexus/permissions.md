@@ -5,8 +5,11 @@
 L'archive ne contient aucun fichier de Hunt For The Way Stones ni aucune copie de ses enregistrements : le plugin les
 désigne par FormID et exige l'original. Les images montrent deux modèles du jeu, placés comme dans ce mod.
 
-**À faire avant toute publication sur Nexus** : lire l'onglet des permissions de la page 18447 (mrstiffy) et reporter ici
-ce qu'il dit des patchs, des assets et des points de don. Il n'a pas été relevé.
+Onglet des permissions de la page 18447 (mrstiffy), relevé par le mainteneur le 2027-01-01. Le texte complet, seul
+valable, est sur la page. Ce mod ne redistribue, ne modifie et ne remplace rien de ce qu'il couvre, et crédite l'auteur.
+
+**Avant de créer la page Nexus** : relire cet onglet et écrire à mrstiffy. Il demande un accord préalable pour plusieurs
+usages de ses fichiers ; mieux vaut avoir sa réponse que discuter de leur portée.
 
 ## Crédits à recopier
 

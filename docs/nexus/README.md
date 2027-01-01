@@ -17,7 +17,7 @@ Aucune image n'est une capture du jeu : le dire en légende, et en ajouter prise
 ## Avant la première publication
 
 1. Dérouler les essais en jeu ci-dessous, et corriger ce qui doit l'être.
-2. Lire les permissions de Hunt For The Way Stones : [permissions.md](permissions.md).
+2. Relire les permissions de Hunt For The Way Stones et écrire à son auteur : [permissions.md](permissions.md).
 3. Passer `ModInfo.Version` et `WayStonesQM_Tracker.Version()` à `1.0.0`, puis `build`.
 4. Dater une section `1.0.0` dans `.github/CHANGELOG.md`, retirer l'avertissement des deux README, puis fusionner dans
    `main` : la CI publie la release GitHub `v1.0.0` et son archive.
