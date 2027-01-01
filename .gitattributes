@@ -1,2 +1,11 @@
-# Auto detect text files and perform LF normalization
 * text=auto
+
+# Plugins, compiled scripts and archives are binary: never normalize line endings
+*.esp binary
+*.pex binary
+*.STRINGS binary
+*.DLSTRINGS binary
+*.ILSTRINGS binary
+
+# The published mod folder is kept byte for byte as verified
+dist/** -text
