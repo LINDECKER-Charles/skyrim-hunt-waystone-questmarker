@@ -81,11 +81,13 @@ To add one: [CONTRIBUTING](.github/CONTRIBUTING.md).
 - **Nothing is edited**: no record of Hunt For The Way Stones, nor of the game, is overridden. Its chests, their locks and
   their loot stay as they are.
 - **Translations of Hunt For The Way Stones** are compatible as long as they keep its FormIDs.
-- **Copies converted to ESL or ESM are not supported**: the game would no longer keep their chests in memory. A message
-  tells how many way stones are missing.
+- **Copies converted to ESL or ESM are not supported**: an ESL conversion renumbers the chests, and the game does not keep
+  those of an ESM in memory. A message tells how many way stones are missing.
 
 ## Limitations
 
+- If the last way stone of a region is opened while its quest is hidden, that quest will not appear among the completed
+  ones. The menu reads *Completed*.
 - On a save in progress, a way stone counts as found if its chest no longer holds its Way Stone Note. If you carry fewer
   notes than there are emptied chests, the chest must also be unlocked. Tick by hand any way stone this misses.
 - As with any mod that has scripts, uninstalling in the middle of a playthrough is not recommended.

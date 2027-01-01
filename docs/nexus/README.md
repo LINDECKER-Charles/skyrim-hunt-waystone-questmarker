@@ -38,11 +38,12 @@ Puis :
 
 - [ ] Ouvrir un coffre : la way stone est trouvée, la quête de sa région démarre, les autres sont marquées.
 - [ ] Ouvrir le coffre sans prendre la note : elle est trouvée aussi.
-- [ ] Décocher la région, puis la recocher : la quête quitte le journal, revient, garde ce qui est trouvé.
+- [ ] Décocher la région, puis la recocher : la quête quitte le journal, revient avec son texte, garde ce qui est trouvé.
 - [ ] Couper « Quêtes et marqueurs », puis le remettre : mêmes quêtes qu'avant.
 - [ ] Couper le déverrouillage à la première trouvée, puis ouvrir un coffre : aucune quête ne démarre, le compte monte.
 - [ ] « Déverrouiller toutes les régions » : la file de messages à l'écran reste supportable.
 - [ ] « Oublier mes choix » : seules restent les régions où une way stone est trouvée.
+- [ ] Menu, les deux pages : chaque région affiche son nom et son compte, par exemple « Haafingar (1/3) ».
 - [ ] Page Way stones : les lieux d'une région verrouillée sont cachés ; cocher une way stone à la main termine son
   objectif.
 - [ ] Finir une région : sa quête passe dans les quêtes terminées, le menu indique « Terminée ».

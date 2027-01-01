@@ -29,7 +29,7 @@ ouverts.
 | Chaque way stone se coche à la main | Recours si une trouvaille d'avant l'installation n'est pas reconnue. |
 | Les objectifs nomment un lieu proche, par un alias | Les way stones n'ont pas de nom. Le lieu s'affiche dans la langue du jeu sans reconstruire le mod. |
 | Aucun enregistrement du mod d'origine ni du jeu remplacé | Compatible avec les autres mods et avec les traductions. |
-| Copies du mod d'origine converties en ESL ou ESM refusées, avec un message en jeu | Le moteur garde en mémoire toutes les références d'un `.esp` ordinaire. Dans un master ou un plugin léger, seulement celles marquées persistantes, ce que ces coffres ne sont pas. |
+| Copies du mod d'origine converties en ESL ou ESM refusées, avec un message en jeu | Une conversion en ESL renumérote les coffres, certains FormID dépassant `0xFFF`. En ESM, le moteur ne garde en mémoire que les références marquées persistantes, ce que ces coffres ne sont pas. |
 | SKSE et SkyUI obligatoires | Le choix des régions est au cœur de la demande. `GetName`, de SKSE, donne au menu les noms du jeu. |
 | Version 0.1.0 d'abord | La 1.0.0 attend la validation en jeu par le mainteneur. |
 

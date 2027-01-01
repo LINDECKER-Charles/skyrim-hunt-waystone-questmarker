@@ -38,11 +38,14 @@ the place in the language of the game. None of these aliases is a *quest object*
 mod has no script, quest nor global: the state of these chests is all there is to read.
 
 Its chests are not flagged persistent. The mod relies on the engine keeping every reference of a plain `.esp` in memory,
-which it does not do for a master (`ESM`) or a light plugin (`ESL`). Hence:
+which it does not do for a master (`ESM`). A conversion to `ESL` breaks it in another way: some of its FormIDs are above
+`0xFFF`, so they all have to be renumbered. Hence:
 
 - the build refuses a converted plugin (`Stones/WayStonesMod.cs`);
 - in game, `ChestOf` looks a chest up again by FormID when its property is empty, and the menu shows how many of the 16
-  are recognised. Below 16, a message box says so, once per number missing.
+  are recognised. Below 16, a message box says so, once per number missing;
+- once the original file is back, each load fills the aliases left empty, in the tracker quest and in the region quests
+  already running (`FollowChest`): the engine only fills forced aliases when a quest starts.
 
 ## When a way stone is found
 
@@ -53,7 +56,8 @@ which it does not do for a master (`ESM`) or a light plugin (`ESL`). Hence:
 - **a scan** at the first start and on every load, for what was opened before the installation: the chest no longer
   holds its note. If more chests are empty than the player carries notes, a chest must also be unlocked to count.
 
-Ticking a way stone in the menu records a find by hand.
+Ticking a way stone in the menu records a find by hand. Unticking one holds against the scan, until its chest is opened
+again.
 
 ## One pass for everything
 
@@ -66,10 +70,15 @@ finds has a quest once one of its way stones is found, if *Unlock with the first
 comes before everything else.
 
 A quest hidden is stopped after its objectives are hidden. Shown again, it starts afresh, and the way stones found in the
-meantime are completed at once.
+meantime are completed at once. A region with nothing left to find never starts a quest: one finished while hidden, or
+before the installation, only reads *Completed* in the menu.
 
 The menu only reads values computed outside it, names included: native calls made while a menu is open wait for the next
 frame.
+
+The regions show their count through a slot: the script passes `$WQM_Region_haafingar{1/3}`, SkyUI empties the braces,
+looks `$WQM_Region_haafingar{}` up and puts the count back. The key needs its `{}` in the translation files
+(`Texts/MenuTranslations.cs`).
 
 ## Build and verification
 

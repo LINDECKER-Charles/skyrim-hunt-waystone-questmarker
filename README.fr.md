@@ -83,11 +83,13 @@ Pour en ajouter une : [CONTRIBUTING](.github/CONTRIBUTING.md) (en anglais).
 - **Rien n'est modifié** : aucun enregistrement de Hunt For The Way Stones, ni du jeu, n'est remplacé. Ses coffres, leurs
   serrures et leur butin restent tels quels.
 - **Les traductions de Hunt For The Way Stones** sont compatibles tant qu'elles gardent ses FormID.
-- **Les copies converties en ESL ou ESM ne sont pas prises en charge** : le jeu ne garderait plus leurs coffres en
-  mémoire. Un message indique combien de way stones manquent.
+- **Les copies converties en ESL ou ESM ne sont pas prises en charge** : une conversion en ESL renumérote les coffres, et
+  le jeu ne garde pas en mémoire ceux d'un ESM. Un message indique combien de way stones manquent.
 
 ## Limites
 
+- Si la dernière way stone d'une région est ouverte pendant que sa quête est masquée, cette quête n'apparaîtra pas parmi
+  les terminées. Le menu indique *Terminée*.
 - Sur une partie en cours, une way stone compte comme trouvée si son coffre ne contient plus sa note. Si vous portez moins
   de notes qu'il n'y a de coffres vidés, le coffre doit aussi être déverrouillé. Cochez à la main celles qui
   manqueraient.
