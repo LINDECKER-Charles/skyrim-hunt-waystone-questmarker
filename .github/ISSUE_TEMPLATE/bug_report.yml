@@ -1,0 +1,62 @@
+name: Bug report
+description: Markers missing, wrong or misbehaving
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Mod version
+    validations:
+      required: true
+  - type: dropdown
+    id: game
+    attributes:
+      label: Game version
+      options:
+        - "1.5.97"
+        - 1.6.x (AE)
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: way-stones
+    attributes:
+      label: Hunt For The Way Stones version or translation
+      description: Say if its plugin was converted to ESL or ESM.
+    validations:
+      required: true
+  - type: dropdown
+    id: manager
+    attributes:
+      label: Mod manager
+      options:
+        - MO2
+        - Vortex
+        - Manual
+        - Other
+  - type: textarea
+    id: mcm
+    attributes:
+      label: MCM settings
+      description: Ticked regions, "Quests and markers", "Unlock with the first way stone", and the "Way stones recognised" count.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+  - type: textarea
+    id: log
+    attributes:
+      label: "Papyrus log lines containing `WayStonesQM`"
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I loaded WayStonesQuestMarkers.esp after HuntForTheWayStones.esp

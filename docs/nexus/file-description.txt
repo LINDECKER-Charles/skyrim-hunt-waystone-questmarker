@@ -1,0 +1,1 @@
+Requires Hunt For The Way Stones, SKSE64 and SkyUI. Load after HuntForTheWayStones.esp. Light plugin (ESL flag). English and French.

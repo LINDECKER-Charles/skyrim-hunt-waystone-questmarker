@@ -1,0 +1,17 @@
+# Build
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.idea/
+TestResults/
+
+# Local workspace: script imports, staged build, game files read by the visuals, release archives
+work/
+
+# Python bytecode
+__pycache__/
+
+# Archive built from dist/ for a release
+artifacts/

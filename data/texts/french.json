@@ -1,0 +1,64 @@
+{
+  "objective": "Trouver la way stone (aux alentours : {place})",
+  "welcome": "Way Stones Quest Markers : ouvrez le coffre d'une way stone, ou choisissez vos quêtes dans le MCM.",
+  "missing": "%.0f des 16 way stones sont absentes de votre HuntForTheWayStones.esp et n'ont pas de marqueur. Way Stones Quest Markers demande le fichier d'origine, non converti en ESL ou en ESM.",
+  "regions": {
+    "haafingar": {
+      "title": "Way stones : Haafingar",
+      "started": "Les anciens Nordiques ont dressé des way stones à travers Bordeciel et y ont laissé des offrandes pour un Enfant de dragon capable d'escalader le moindre rocher. Trois d'entre elles se trouvent en Haafingar, chacune avec un coffre verrouillé.",
+      "completed": "J'ai ouvert les trois way stones de Haafingar. Ceux qui ont laissé ces offrandes attendaient quelqu'un."
+    },
+    "hjaalmarchPale": {
+      "title": "Way stones : Hjaalmarch et le Clos",
+      "started": "Des marais de Hjaalmarch aux neiges du Clos, quatre way stones des anciens Nordiques gardent encore leurs offrandes dans des coffres verrouillés.",
+      "completed": "J'ai ouvert les quatre way stones de Hjaalmarch et du Clos. Mes bottes mettront plus de temps à sécher que les coffres à s'ouvrir."
+    },
+    "reachWhiterun": {
+      "title": "Way stones : la Crevasse et Blancherive",
+      "started": "Entre les falaises de la Crevasse et les plaines de Blancherive se dressent trois way stones des anciens Nordiques, chacune avec un coffre verrouillé.",
+      "completed": "J'ai ouvert les trois way stones de la Crevasse et de Blancherive."
+    },
+    "falkreath": {
+      "title": "Way stones : Épervine",
+      "started": "Épervine cache deux way stones des anciens Nordiques : l'une parmi les pins, l'autre bien plus haut, dans les montagnes. Chacune a un coffre verrouillé.",
+      "completed": "J'ai ouvert les deux way stones d'Épervine. L'ascension en valait la peine."
+    },
+    "eastmarchRift": {
+      "title": "Way stones : Estemarche et la Brèche",
+      "started": "À l'est, quatre way stones des anciens Nordiques se dressent entre les sources chaudes d'Estemarche et les bouleaux de la Brèche, chacune avec un coffre verrouillé.",
+      "completed": "J'ai ouvert les quatre way stones d'Estemarche et de la Brèche."
+    }
+  },
+  "menu": {
+    "PageRegions": "Régions",
+    "PageStones": "Way stones",
+    "NotReady": "Comptage des way stones... Fermez le menu et revenez dans quelques secondes.",
+    "HeaderQuests": "Quêtes des way stones",
+    "QuestMode": "Quêtes et marqueurs",
+    "QuestModeInfo": "Décoché : les quêtes de ce mod encore en cours quittent le journal, avec leurs marqueurs. Vos choix sont conservés et vos trouvailles restent comptées.",
+    "AutoUnlock": "Déverrouiller à la première trouvée",
+    "AutoUnlockInfo": "Coché : la première way stone ouverte dans une région lance sa quête, qui marque les autres. Décoché : seules les régions que vous cochez ont une quête.",
+    "UnlockAll": "Déverrouiller toutes les régions",
+    "UnlockAllInfo": "Coche les cinq régions : chaque way stone restante reçoit son marqueur.",
+    "HideAll": "Masquer toutes les régions",
+    "HideAllInfo": "Décoche les cinq régions. Elles restent masquées tant que vous ne les cochez pas, quoi que vous trouviez.",
+    "Automatic": "Oublier mes choix",
+    "AutomaticInfo": "Les régions cochées ou décochées à la main suivent de nouveau vos trouvailles.",
+    "HeaderStatus": "Collection",
+    "Found": "Way stones trouvées",
+    "Recognised": "Way stones reconnues",
+    "RecognisedInfo": "Way stones que ce mod a trouvées dans votre HuntForTheWayStones.esp. En dessous de 16, ce fichier a été converti ou modifié : les manquantes n'ont pas de marqueur.",
+    "Version": "Version",
+    "HeaderRegions": "Régions",
+    "Region_haafingar": "Haafingar ({})",
+    "Region_hjaalmarchPale": "Hjaalmarch et le Clos ({})",
+    "Region_reachWhiterun": "La Crevasse et Blancherive ({})",
+    "Region_falkreath": "Épervine ({})",
+    "Region_eastmarchRift": "Estemarche et la Brèche ({})",
+    "RegionInfo": "Coché : la quête est au journal, avec un marqueur par way stone restante. Cochez une région pour la déverrouiller, même sans y avoir rien trouvé. Appliqué à la fermeture du menu.",
+    "Completed": "Terminée",
+    "UnknownPlace": "Pas encore déverrouillée",
+    "UnknownInfo": "Les lieux s'affichent une fois la région déverrouillée : ouvrez une de ses way stones, ou cochez-la dans la page Régions.",
+    "StoneInfo": "Coché : trouvée. La case se coche quand vous ouvrez le coffre. Vous pouvez la cocher vous-même si le jeu l'a manquée. La dernière d'une région termine sa quête pour de bon."
+  }
+}
