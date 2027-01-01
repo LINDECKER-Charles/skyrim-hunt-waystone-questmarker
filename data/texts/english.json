@@ -1,0 +1,64 @@
+{
+  "objective": "Find the way stone near {place}",
+  "welcome": "Way Stones Quest Markers: open a way stone chest, or choose your quests in the MCM.",
+  "missing": "%.0f of the 16 way stones are missing from your HuntForTheWayStones.esp and get no marker. Way Stones Quest Markers needs the original file, not converted to ESL or ESM.",
+  "regions": {
+    "haafingar": {
+      "title": "Way Stones: Haafingar",
+      "started": "The ancient Nords raised way stones across Skyrim and left offerings there for a Dragonborn who could climb any tall rock in sight. Three of them stand in Haafingar, each with a locked chest.",
+      "completed": "I opened the three way stones of Haafingar. Whoever left those offerings expected someone to come."
+    },
+    "hjaalmarchPale": {
+      "title": "Way Stones: Hjaalmarch and the Pale",
+      "started": "From the marshes of Hjaalmarch to the snows of the Pale, four way stones of the ancient Nords still keep their offerings in locked chests.",
+      "completed": "I opened the four way stones of Hjaalmarch and the Pale. My boots will take longer to dry than the chests took to open."
+    },
+    "reachWhiterun": {
+      "title": "Way Stones: The Reach and Whiterun",
+      "started": "Between the cliffs of the Reach and the plains of Whiterun stand three way stones of the ancient Nords, each with a locked chest.",
+      "completed": "I opened the three way stones of the Reach and Whiterun."
+    },
+    "falkreath": {
+      "title": "Way Stones: Falkreath",
+      "started": "Falkreath hides two way stones of the ancient Nords: one among its pines, one much higher, in the mountains. Each has a locked chest.",
+      "completed": "I opened both way stones of Falkreath. The climb was worth it."
+    },
+    "eastmarchRift": {
+      "title": "Way Stones: Eastmarch and the Rift",
+      "started": "In the east, four way stones of the ancient Nords stand between the hot springs of Eastmarch and the birches of the Rift, each with a locked chest.",
+      "completed": "I opened the four way stones of Eastmarch and the Rift."
+    }
+  },
+  "menu": {
+    "PageRegions": "Regions",
+    "PageStones": "Way stones",
+    "NotReady": "Counting the way stones... Close the menu and come back in a few seconds.",
+    "HeaderQuests": "Way stone quests",
+    "QuestMode": "Quests and markers",
+    "QuestModeInfo": "Off: every unfinished quest of this mod leaves the journal, with its markers. Your choices are kept, and your finds are still counted.",
+    "AutoUnlock": "Unlock with the first way stone",
+    "AutoUnlockInfo": "On: the first way stone you open in a region starts its quest, which marks the others. Off: only the regions you tick have a quest.",
+    "UnlockAll": "Unlock every region",
+    "UnlockAllInfo": "Ticks the five regions: every way stone still to find gets its marker.",
+    "HideAll": "Hide every region",
+    "HideAllInfo": "Unticks the five regions. They stay hidden until you tick them, whatever you find.",
+    "Automatic": "Forget my choices",
+    "AutomaticInfo": "Regions ticked or unticked by hand follow your finds again.",
+    "HeaderStatus": "Collection",
+    "Found": "Way stones found",
+    "Recognised": "Way stones recognised",
+    "RecognisedInfo": "Way stones this mod found in your HuntForTheWayStones.esp. Below 16, that file was converted or changed: the missing ones get no marker.",
+    "Version": "Version",
+    "HeaderRegions": "Regions",
+    "Region_haafingar": "Haafingar ({})",
+    "Region_hjaalmarchPale": "Hjaalmarch and the Pale ({})",
+    "Region_reachWhiterun": "The Reach and Whiterun ({})",
+    "Region_falkreath": "Falkreath ({})",
+    "Region_eastmarchRift": "Eastmarch and the Rift ({})",
+    "RegionInfo": "Ticked: the quest is in your journal, with a marker on each way stone left. Tick a region to unlock it now, even if you found nothing there. Applied when the menu closes.",
+    "Completed": "Completed",
+    "UnknownPlace": "Not unlocked yet",
+    "UnknownInfo": "The places show once the region is unlocked: open one of its way stones, or tick it on the Regions page.",
+    "StoneInfo": "Ticked: found. A stone is ticked when you open its chest. You can tick one by hand if the game missed it. The last one of a region ends its quest for good."
+  }
+}
