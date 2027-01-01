@@ -1,0 +1,2 @@
+# skyrim-hunt-waystone-questmarker
+
