@@ -1,0 +1,17 @@
+region,slot,stone_ref,chest_ref,hold,place,place_name
+haafingar,1,000D84,000D83,Haafingar,018A46:Skyrim.esm,Dragon Bridge
+haafingar,2,001883,001884,Haafingar,019156:Skyrim.esm,Clearpine Pond
+haafingar,3,000D85,000D86,Haafingar,07B91A:Skyrim.esm,Dainty Sload
+hjaalmarchPale,1,000D80,000D7F,Hjaalmarch,019150:Skyrim.esm,Brood Cavern
+hjaalmarchPale,2,00187B,00187C,Hjaalmarch,0D5673:Skyrim.esm,The Apprentice Doomstone
+hjaalmarchPale,3,000D7D,000D7E,Hjaalmarch,019280:Skyrim.esm,Mzinchaleft
+hjaalmarchPale,4,000D7C,000D7B,the Pale,01917B:Skyrim.esm,Forsaken Cave
+reachWhiterun,1,001891,001890,the Reach,033DA0:Skyrim.esm,Valthume
+reachWhiterun,2,00188E,00188F,Whiterun,0192C4:Skyrim.esm,Serpent's Bluff Redoubt
+reachWhiterun,3,000D6E,000D72,Whiterun,019295:Skyrim.esm,Redoran's Retreat
+falkreath,1,000D89,000D87,Falkreath,0D9537:Skyrim.esm,Anise's Cabin
+falkreath,2,000D75,000D76,Falkreath,01918F:Skyrim.esm,Haemar's Shame
+eastmarchRift,1,000D79,000D7A,Eastmarch,0ECF4D:Skyrim.esm,Riverside Shack
+eastmarchRift,2,001881,001882,Eastmarch,01927B:Skyrim.esm,Mistwatch
+eastmarchRift,3,001892,001893,the Rift,0F52DA:Skyrim.esm,Boulderfall Cave
+eastmarchRift,4,000D78,000D77,the Rift,019180:Skyrim.esm,Fort Greenwall
