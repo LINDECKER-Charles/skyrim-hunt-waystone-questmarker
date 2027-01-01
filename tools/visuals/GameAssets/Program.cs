@@ -2,7 +2,7 @@ using GameAssets;
 
 // Reads the installed Skyrim Special Edition and Hunt For The Way Stones, read-only, for the visuals of tools/visuals/.
 //   world      --game DIR --out DIR                    Tamriel heightmap, water levels and map markers of Skyrim.esm
-//   waystones  --game DIR --out DIR --way-stones DIR   chests placed by Hunt For The Way Stones, and its two models
+//   waystones  --game DIR --out DIR --way-stones DIR   way stones and chests placed by Hunt For The Way Stones, and their models
 //   extract    --game DIR --out DIR REGEX...           copies the matching archive files under DIR, keeping their archive paths
 
 const string Usage = "usage: GameAssets world|waystones|extract --game DIR --out DIR [--way-stones DIR] [REGEX...]";
