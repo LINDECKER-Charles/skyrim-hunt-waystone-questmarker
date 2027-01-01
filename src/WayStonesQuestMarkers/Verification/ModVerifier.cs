@@ -95,6 +95,11 @@ internal sealed class ModVerifier(StoneTable table, IReadOnlyDictionary<string, 
             yield return $"{record.Key} {record.Value} : enregistrement inattendu";
         }
 
+        if (plugin.Messages.Any(m => m.Flags.HasFlag(Message.Flag.MessageBox) != (m.FormKey == ModRecords.MissingMessage)))
+        {
+            yield return "seul le message des way stones absentes doit ouvrir une boîte";
+        }
+
         foreach (var key in actual.Keys.Where(k => k.ID is < 0x800 or > 0xFFF))
         {
             yield return $"{key} hors de la plage des plugins légers";
@@ -195,19 +200,22 @@ internal sealed class ModVerifier(StoneTable table, IReadOnlyDictionary<string, 
         foreach (var language in GameLanguage.All)
         {
             var shipped = MenuTranslations.Read(File.ReadAllBytes(ModLayout.PathIn(modDirectory, ModLayout.MenuTranslation(language))));
-            foreach (var key in used.Except(shipped.Keys))
+
+            // The script appends the value between braces itself: its own keys carry no slot.
+            var named = shipped.Keys.Select(k => k.Replace(MenuTranslations.Slot, string.Empty, StringComparison.Ordinal)).ToList();
+            foreach (var key in used.Except(named))
             {
                 yield return $"{language.Name} : {key} sans texte";
             }
 
-            foreach (var key in shipped.Keys.Except(used))
+            foreach (var key in named.Except(used))
             {
                 yield return $"{language.Name} : {key} jamais affiché";
             }
 
-            foreach (var entry in texts[language.TextsName].Menu.Where(e => shipped.GetValueOrDefault(MenuTranslations.KeyPrefix + e.Key) != e.Value))
+            foreach (var entry in texts[language.TextsName].Menu.Where(e => shipped.GetValueOrDefault(MenuTranslations.KeyOf(e.Key, e.Value)) != e.Value))
             {
-                yield return $"{language.Name} : {entry.Key} différent de la source";
+                yield return $"{language.Name} : {entry.Key} différent de la source, ou sous une clé que SkyUI ne cherche pas";
             }
         }
     }
@@ -313,7 +321,9 @@ internal sealed class ModVerifier(StoneTable table, IReadOnlyDictionary<string, 
         var script = tracker.VirtualMachineAdapter!.Scripts.Single();
         IEnumerable<FormKey> Objects(string name) => script.Properties.OfType<IScriptObjectListPropertyGetter>().Single(p => p.Name == name).Objects.Select(o => o.Object.FormKey);
         IEnumerable<int> Ints(string name) => script.Properties.OfType<IScriptIntListPropertyGetter>().Single(p => p.Name == name).Data;
-        FormKey Object(string name) => script.Properties.OfType<IScriptObjectPropertyGetter>().Single(p => p.Name == name).Object.FormKey;
+
+        // A property left unbound is the matter of PropertyProblems.
+        bool Is(string name, FormKey expected) => script.Properties.OfType<IScriptObjectPropertyGetter>().All(p => p.Name != name || p.Object.FormKey == expected);
         var regions = table.Regions.ToList();
         (string What, bool Same)[] comparisons =
         [
@@ -323,7 +333,9 @@ internal sealed class ModVerifier(StoneTable table, IReadOnlyDictionary<string, 
             (ModScripts.TrackerProperties.StoneRegions, Ints(ModScripts.TrackerProperties.StoneRegions).SequenceEqual(table.Stones.Select(s => regions.IndexOf(s.Region)))),
             (ModScripts.TrackerProperties.Objectives, Ints(ModScripts.TrackerProperties.Objectives).SequenceEqual(table.Stones.Select(s => s.Slot * 10))),
             (ModScripts.TrackerProperties.Places, Objects(ModScripts.TrackerProperties.Places).SequenceEqual(table.Stones.Select(s => s.Place))),
-            (ModScripts.TrackerProperties.WayStoneNote, Object(ModScripts.TrackerProperties.WayStoneNote) == WayStonesMod.Note),
+            (ModScripts.TrackerProperties.WayStoneNote, Is(ModScripts.TrackerProperties.WayStoneNote, WayStonesMod.Note)),
+            (ModScripts.TrackerProperties.WelcomeMessage, Is(ModScripts.TrackerProperties.WelcomeMessage, ModRecords.WelcomeMessage)),
+            (ModScripts.TrackerProperties.MissingMessage, Is(ModScripts.TrackerProperties.MissingMessage, ModRecords.MissingMessage)),
             ("alias", tracker.Aliases.Skip(1).Select(a => a.ForcedReference.FormKey).SequenceEqual(table.Stones.Select(s => s.Chest))),
         ];
         return comparisons.Where(c => !c.Same).Select(c => $"{c.What} : ordre ou valeurs différents");

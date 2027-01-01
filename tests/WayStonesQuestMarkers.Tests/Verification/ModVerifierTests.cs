@@ -79,6 +79,14 @@ public sealed class ModVerifierTests : IDisposable
     }
 
     [Fact]
+    public void CatchesTheWarningShownAsAPassingNotification()
+    {
+        _installation.BuildMod(mod => mod.Messages[ModRecords.MissingMessage].Flags = 0);
+
+        AssertOnlyFailure("En-tête et enregistrements");
+    }
+
+    [Fact]
     public void CatchesATextTableOfAnotherLanguage()
     {
         _installation.BuildMod();
@@ -98,6 +106,26 @@ public sealed class ModVerifierTests : IDisposable
             MenuTranslations.Write(english with { Menu = english.Menu.Skip(1).ToDictionary() }));
 
         AssertOnlyFailure("Textes du menu");
+    }
+
+    [Fact]
+    public void CatchesAMenuKeyWithoutTheSlotOfItsText()
+    {
+        _installation.BuildMod();
+        var path = Built(ModLayout.MenuTranslation(GameLanguage.All[0]));
+        var encoding = System.Text.Encoding.Unicode;
+        File.WriteAllBytes(path, encoding.GetBytes(encoding.GetString(File.ReadAllBytes(path)).Replace("haafingar{}", "haafingar", StringComparison.Ordinal)));
+
+        AssertOnlyFailure("Textes du menu");
+    }
+
+    [Fact]
+    public void CatchesAMessagePointingToTheOtherOne()
+    {
+        _installation.BuildMod(mod => TrackerProperties(mod).OfType<ScriptObjectProperty>()
+            .Single(p => p.Name == ModScripts.TrackerProperties.MissingMessage).Object.SetTo(ModRecords.WelcomeMessage));
+
+        AssertOnlyFailure("Tableaux du script de suivi");
     }
 
     [Fact]

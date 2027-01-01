@@ -34,8 +34,8 @@ internal static class WayStonesMod
 
     public static IEnumerable<string> Problems(ISkyrimModGetter plugin, StoneTable table)
     {
-        // The engine keeps every reference of a plain .esp in memory. In a master or a light plugin it only keeps those
-        // flagged persistent, which the chests are not.
+        // The engine keeps every reference of a plain .esp in memory. In a master it only keeps those flagged persistent,
+        // which the chests are not. A light plugin had to renumber them: some FormIDs are above 0xFFF.
         const SkyrimModHeader.HeaderFlag Masters = SkyrimModHeader.HeaderFlag.Master | SkyrimModHeader.HeaderFlag.Small;
         if ((plugin.ModHeader.Flags & Masters) != 0)
         {

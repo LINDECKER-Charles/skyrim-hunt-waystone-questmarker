@@ -69,4 +69,14 @@ public sealed class TextsTests
         Assert.Equal("Régions", MenuTranslations.Read(content)["$WQM_PageRegions"]);
         Assert.Throws<ModException>(() => MenuTranslations.Read(content[2..]));
     }
+
+    /// <summary>SkyUI empties the braces of "$WQM_Region_haafingar{1/3}", then looks up what is left.</summary>
+    [Fact]
+    public void MenuTextWithASlotHasTheSlotInItsKey()
+    {
+        var shipped = MenuTranslations.Read(MenuTranslations.Write(English));
+
+        Assert.Equal("Haafingar ({})", shipped["$WQM_Region_haafingar{}"]);
+        Assert.DoesNotContain("$WQM_Region_haafingar", shipped.Keys);
+    }
 }

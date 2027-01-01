@@ -10,11 +10,21 @@ internal static class MenuTranslations
 {
     public const string KeyPrefix = "$WQM_";
 
+    /// <summary>Where SkyUI puts the text the script gives between braces.</summary>
+    public const string Slot = "{}";
+
     private static readonly UnicodeEncoding Encoding = new(bigEndian: false, byteOrderMark: true, throwOnInvalidBytes: true);
+
+    /// <summary>
+    /// Key as SkyUI looks it up: it empties the braces of <c>$KEY{value}</c> and searches for <c>$KEY{}</c>, so a text
+    /// with a slot needs the slot in its key too.
+    /// </summary>
+    public static string KeyOf(string entry, string text) =>
+        KeyPrefix + entry + (text.Contains(Slot, StringComparison.Ordinal) ? Slot : string.Empty);
 
     public static byte[] Write(ModTexts texts)
     {
-        var lines = texts.Menu.Select(entry => $"{KeyPrefix}{entry.Key}\t{entry.Value}\r\n");
+        var lines = texts.Menu.Select(entry => $"{KeyOf(entry.Key, entry.Value)}\t{entry.Value}\r\n");
         return [.. Encoding.GetPreamble(), .. Encoding.GetBytes(string.Concat(lines))];
     }
 
