@@ -10,8 +10,6 @@ Journal quests for [Hunt For The Way Stones](https://www.nexusmods.com/skyrimspe
 Skyrim Special Edition. Its 16 way stones are split into 5 regions. Open the first way stone of a region: a quest starts
 and marks the others on the map and the compass.
 
-> **Version 0.1.0 is an early version.** Keep a save from before the installation.
-
 ## Features
 
 - 5 quests, one per region, with one objective and one marker per way stone.

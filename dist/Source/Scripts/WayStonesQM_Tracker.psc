@@ -148,7 +148,7 @@ EndFunction
 
 ; Version of the mod, checked against the generator by the build.
 String Function Version()
-	Return "0.1.0"
+	Return "1.0.0"
 EndFunction
 
 ; ---------------------------------------------------------------------------------------------------------------------

@@ -18,12 +18,9 @@ Aucune image n'est une capture du jeu : le dire en légende, et en ajouter prise
 
 1. Dérouler les essais en jeu ci-dessous, et corriger ce qui doit l'être.
 2. Relire les permissions de Hunt For The Way Stones et écrire à son auteur : [permissions.md](permissions.md).
-3. Passer `ModInfo.Version` et `WayStonesQM_Tracker.Version()` à `1.0.0`, puis `build`.
-4. Dater une section `1.0.0` dans `.github/CHANGELOG.md`, retirer l'avertissement des deux README, puis fusionner dans
-   `main` : la CI publie la release GitHub `v1.0.0` et son archive.
-5. Créer la page, y déposer l'archive **de cette release**, et remplir la déclaration de contenu du formulaire, exacte et
-   complète. Publier.
-6. Reporter l'adresse de la page et les identifiants dans `release/nexus.json`, poser le secret `NEXUS_API_KEY` dans
+3. Créer la page, y déposer l'archive **de la dernière release GitHub**, et remplir la déclaration de contenu du
+   formulaire, exacte et complète. Publier.
+4. Reporter l'adresse de la page et les identifiants dans `release/nexus.json`, poser le secret `NEXUS_API_KEY` dans
    l'environnement `nexus-mods`, puis la variable `NEXUS_PUBLISH=true` : les versions suivantes partent seules.
 
 ## Essais en jeu
