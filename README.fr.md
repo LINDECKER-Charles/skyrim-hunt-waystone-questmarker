@@ -10,8 +10,6 @@ Des quêtes de journal pour [Hunt For The Way Stones](https://www.nexusmods.com/
 mrstiffy, sur Skyrim Special Edition. Ses 16 way stones sont réparties en 5 régions. Ouvrez la première d'une région :
 une quête démarre et marque les autres sur la carte et la boussole.
 
-> **La version 0.1.0 est une première version.** Gardez une sauvegarde d'avant l'installation.
-
 ## Fonctionnalités
 
 - 5 quêtes, une par région, avec un objectif et un marqueur par way stone.
