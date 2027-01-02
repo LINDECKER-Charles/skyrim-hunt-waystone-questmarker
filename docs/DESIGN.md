@@ -45,5 +45,9 @@ sauvegardes à partir de la première version publiée.
 
 ## Essais en jeu
 
+2027-01-02, version 0.1.0, essayée par le mainteneur dans sa partie : « ça marche, il détecte bien les waystones qu'on a
+déjà faits ». Il a demandé de passer en 1.0.0. Il n'a pas rapporté le compte de la ligne « Way stones reconnues », ni le
+détail des autres points de la liste.
+
 La liste à dérouler avant la 1.0.0 est dans [nexus/README.md](nexus/README.md). Les contrôles de
 [verification.md](verification.md) portent sur les fichiers.
